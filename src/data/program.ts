@@ -49,8 +49,9 @@ export const testimonials: Testimonial[] = [];
 export const competitionCategories = ['Quiz competitions', 'Debate competitions', 'Sports and recreation', 'House duties and responsibilities', 'Teamwork and collective performance', 'Creative and group activities'];
 
 export const timeline = [
-  [event.arrivalDay, 'Arrival and Welcome', 'Arrival, registration, settling into camp, welcome address, camp rules and spiritual activities.'],
-  [26, 'Learning and Formal Opening', 'Usrah sessions, spiritual development, the official opening ceremony and variety night.'],
+  [event.arrivalDay, 'Arrival and Registration', 'Arrive, complete camp registration and settle in.'],
+  [25, 'Jummah and Welcome Activities', 'Jummah prayer, welcome address and an introduction to camp rules.'],
+  [26, 'Usrah and Formal Opening', 'Usrah sessions, spiritual development, the official opening ceremony and variety night.'],
   [27, 'Knowledge and Personal Development', 'Theme talks, individual class lectures, skill acquisition, house activities, sports, networking and evening entertainment.'],
   [28, 'Entrepreneurship and Empowerment', 'Theme talks, Annual Business Pitching Competition and Empowerment, skill acquisition, house activities and game night.'],
   [29, 'Learning and Growth', 'Theme talks, individual class lectures, skill acquisition, house activities, sports, networking and spiritual development.'],

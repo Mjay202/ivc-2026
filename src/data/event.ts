@@ -1,4 +1,4 @@
-const start = '2026-12-25T00:00:00+01:00';
+const start = '2026-12-24T00:00:00+01:00';
 const end = '2026-12-31T23:59:59.999+01:00';
 const timeZone = 'Africa/Lagos';
 const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone });
