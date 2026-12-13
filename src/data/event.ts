@@ -22,13 +22,14 @@ export const event = {
   region: 'Oyo State',
   country: 'Nigeria',
   email: 'ipgonyouth@gmail.com',
-  instagram: { url: 'https://www.instagram.com/istijabahyouth_abeokuta/', handle: '@istijabahyouth_abeokuta' },
-  registrationUrl: 'https://bit.ly/IstijabahIVC2026',
+  instagram: { url: 'https://www.instagram.com/ipgon_national/', handle: '@ipgon_national' },
+  registrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeQFxqd7iH3AmLlLykAheC-yXKz8_8o7LudcCRXb-AX0bCZjA/viewform?usp=send_form',
   categories: [
     { title: 'Children', detail: 'Primary School Participants', price: 10000, url: '' },
     { title: 'Adults', detail: 'Adult Participants', price: 12000, url: '' },
   ],
   payment: { verified: true, bank: 'Wema Bank', accountName: 'IPGON National Youth Wing', accountNumber: '0446007366' },
+  flyerShareUrl: '',
   publication: { canonicalUrl: '', socialImage: '', timetable: '', logo: '' },
 };
 
@@ -36,9 +37,15 @@ export const venueAddress = [event.venue, event.locality, event.region, event.co
 export const eventTitle = `${event.shortName} | ${event.theme.join(' ')} | ${event.organiserShort}`;
 export const formatNaira = (amount: number) => `₦${new Intl.NumberFormat('en-NG').format(amount)}`;
 export const seoDescription = `Join the ${event.name}, ${event.dates}, in ${event.locality}, ${event.region}. Experience ${event.durationDays} days of Islamic knowledge, spiritual growth, entrepreneurship, competitions, networking and adventure. Register today and create your personalised IVC flyer.`;
-export const flyerCaption = `I'm excited to be part of ${event.shortName}! Join me for ${event.durationDays} days of faith, knowledge, growth and unforgettable experiences, ${event.dates}, at ${event.venue}, ${event.locality}, ${event.region}. See you there, In Sha Allah!
+export function flyerCaption(pageUrl: string) {
+  const url = new URL(httpUrl(event.flyerShareUrl) || httpUrl(event.publication.canonicalUrl) || pageUrl);
+  url.hash = 'create-flyer';
+  return `I'm excited to be part of ${event.shortName}! Join me for ${event.durationDays} days of faith, knowledge, growth and unforgettable experiences, ${event.dates}, at ${event.venue}, ${event.locality}, ${event.region}. See you there, In Sha Allah!
+
+Create your own IVC flyer: ${url.href}
 
 #IVC2026 #IPGONYouth #IWillBeThere #KnowingOurDeen #ShapingOurFuture`;
+}
 
 export function httpUrl(value: string): string | undefined {
   try {

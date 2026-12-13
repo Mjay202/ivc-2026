@@ -11,6 +11,7 @@ const steps = [
 ];
 
 export function FlyerSection() {
+  const caption = flyerCaption(window.location.origin + window.location.pathname);
   const [ready, setReady] = useState(false);
   const [exported, setExported] = useState(false);
   const editor = useRef<HTMLDivElement>(null);
@@ -35,11 +36,11 @@ export function FlyerSection() {
       </ol>
       <a href="#flyer-editor" className="event-button primary flyer-jump" onClick={() => setReady(true)}>Create My Flyer<ArrowDown size={17} aria-hidden="true" /></a>
       <div id="flyer-editor" ref={editor} tabIndex={-1}>
-        {ready && <Suspense fallback={<p role="status">Opening the flyer studio…</p>}><FlyerStudio onExport={() => setExported(true)} /></Suspense>}
+        {ready && <Suspense fallback={<p role="status">Opening the flyer studio…</p>}><FlyerStudio caption={caption} onExport={() => setExported(true)} /></Suspense>}
       </div>
       <div className="flyer-share-note">
-        <div><h3>Share your announcement</h3><details><summary>Preview the suggested caption</summary><p className="caption">{flyerCaption}</p></details></div>
-        <CopyButton value={flyerCaption} label="Copy Caption" />
+        <div><h3>Share your announcement</h3><details><summary>Preview the suggested caption</summary><p className="caption">{caption}</p></details></div>
+        <CopyButton value={caption} label="Copy Caption" />
       </div>
       {exported && <div className="flyer-share-note">
         <p>Already created your flyer? Make it official.</p><RegisterLink>Register for {event.shortName}</RegisterLink>

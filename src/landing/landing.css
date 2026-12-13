@@ -60,8 +60,8 @@
 .hero-copy h1 span { display: block; color: var(--gold); }
 .hero-tagline { font-weight: 800; font-size: clamp(15px, 1.7vw, 19px); }
 .hero-copy .hero-description { font-size: 14px; max-width: 53ch; margin: 10px 0 21px; color: #e2e6ef; }
-.event-hero .event-button.secondary, .grant-section .event-button.secondary, .registration-section .event-button.secondary { color: #fff8ed; border-color: #aeb7c8; }
-.event-hero .secondary:hover, .grant-section .secondary:hover, .registration-section .secondary:hover { background: #ffffff19; }
+.event-hero .event-button.secondary, .grant-section .event-button.secondary, .registration-final .event-button.secondary { color: #fff8ed; border-color: #aeb7c8; }
+.event-hero .secondary:hover, .grant-section .secondary:hover, .registration-final .secondary:hover { background: #ffffff19; }
 .hero-scroll { display: none; }
 .countdown { margin-top: 26px; }
 .count-label { display: flex; align-items: center; gap: 8px; font-size: 10px; line-height: 1.5; letter-spacing: .11em; font-weight: 800; }

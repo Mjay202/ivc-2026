@@ -7,11 +7,10 @@ import { tealRoseGold } from './templates/tealRoseGold';
 import { terracottaSand } from './templates/terracottaSand';
 import { obsidianGold } from './templates/obsidianGold';
 import { clamp, portrait, SIZE } from './utils/canvasHelpers';
-import { flyerCaption, event } from './data/event';
+import { event } from './data/event';
 
 const templates = [tealRoseGold, terracottaSand, obsidianGold];
 const shareTitle = event.shortName;
-const shareText = flyerCaption;
 const ranges = [
   { key: 'zoom', label: 'Zoom', min: .8, max: 2.5, step: .01 },
   { key: 'x', label: 'Horizontal position', min: -215, max: 215, step: 1 },
@@ -40,7 +39,7 @@ function canvasBlob(canvas: HTMLCanvasElement) {
   });
 }
 
-export default function FlyerStudio({ onExport }: { onExport: () => void }) {
+export default function FlyerStudio({ caption, onExport }: { caption: string; onExport: () => void }) {
   const [selected, setSelected] = useState(templates[0].id);
   const [details, setDetails] = useState(initialDetails);
   const [fontsReady, setFontsReady] = useState(false);
@@ -187,7 +186,7 @@ export default function FlyerStudio({ onExport }: { onExport: () => void }) {
     if (!readyToShare) return;
     setError(''); setNotice('');
     try {
-      await navigator.share({ files: [sharedFile.file], title: shareTitle, text: shareText });
+      await navigator.share({ files: [sharedFile.file], title: shareTitle, text: caption });
       onExport();
     } catch (reason) {
       if (!(reason instanceof DOMException && reason.name === 'AbortError')) {

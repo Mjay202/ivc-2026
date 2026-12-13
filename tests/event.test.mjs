@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { countdown, event, httpUrl } from '../src/data/event.ts';
+import { countdown, event, flyerCaption, httpUrl } from '../src/data/event.ts';
 
 test('countdown opens at midnight in Lagos while UTC is still on 24 December', () => {
   assert.equal(new Date(event.start).toISOString(), '2026-12-24T23:00:00.000Z');
@@ -25,4 +25,9 @@ test('registration destinations accept web URLs and omit unpublished or unsuppor
   assert.equal(httpUrl('[INSERT_OFFICIAL_REGISTRATION_URL]'), undefined);
   assert.equal(httpUrl('javascript:alert(1)'), undefined);
   assert.equal(httpUrl('https://example.org/registration'), 'https://example.org/registration');
+});
+
+
+test('flyer captions link directly to the studio on the hosted page', () => {
+  assert.match(flyerCaption('https://example.org/ivc/'), /https:\/\/example\.org\/ivc\/#create-flyer/);
 });
