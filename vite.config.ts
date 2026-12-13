@@ -59,7 +59,7 @@ export default defineConfig({
       apply: 'build',
       generateBundle(_options, bundle) {
         const files = Object.keys(bundle).filter(file => file !== 'index.html');
-        const version = createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0, 12);
+        const version = createHash('sha256').update(JSON.stringify([event, files])).digest('hex').slice(0, 12);
         this.emitFile({
           type: 'asset',
           fileName: 'sw.js',
@@ -71,7 +71,7 @@ const files = ${JSON.stringify(['index.html', ...files])};
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(
     files.map(file => new URL(file, self.registration.scope).href)
-  )));
+  )).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(
@@ -82,8 +82,11 @@ self.addEventListener('fetch', event => {
   const url = event.request.url;
   if (event.request.method !== 'GET' || !url.startsWith(self.registration.scope)) return;
   if (event.request.mode === 'navigate') {
-    event.respondWith(caches.open(cacheName).then(cache => cache.match(index))
-      .then(response => response || fetch(event.request)));
+    event.respondWith(fetch(event.request, { cache: 'no-cache' }).then(response => {
+      if (response.status >= 500) throw new Error('Site unavailable');
+      return response;
+    }).catch(() => caches.open(cacheName).then(cache => cache.match(index))
+      .then(response => response || Response.error())));
     return;
   }
   event.respondWith(caches.open(cacheName).then(cache => cache.match(event.request, { ignoreVary: true }))
