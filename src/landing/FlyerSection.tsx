@@ -11,7 +11,7 @@ const steps = [
 ];
 
 export function FlyerSection() {
-  const caption = flyerCaption(window.location.origin + window.location.pathname);
+  const caption = flyerCaption(window.location.origin + window.location.pathname, import.meta.env.VITE_FLYER_SHARE_URL);
   const [ready, setReady] = useState(false);
   const [exported, setExported] = useState(false);
   const editor = useRef<HTMLDivElement>(null);

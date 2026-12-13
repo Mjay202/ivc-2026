@@ -73,7 +73,29 @@ export interface GalleryPhoto {
   height: number;
   caption?: string;
 }
-export const galleryPhotos: GalleryPhoto[] = [];
+const ibadanPhotos = [
+  ['0644', 900, 'Camp participants pose together outside the school with their certificates'],
+  ['0628', 900, 'Camp participants hold up their certificates'],
+  ['0647', 1600, 'Two attendees pose together outside the camp building'],
+  ['0645', 900, 'A candid moment during the group photo outside the school'],
+  ['0649', 1600, 'A participant holds a certificate outside the camp building'],
+  ['0622', 1600, 'Attendees gather in the courtyard near a white minibus'],
+  ['0615', 1600, 'Attendees chat beside the school courtyard'],
+] as const;
+
+export const galleryPhotos: GalleryPhoto[] = ibadanPhotos.map(([id, height, alt]) => {
+  const path = `${import.meta.env.BASE_URL}gallery/ibadan-2024/${id}`;
+  const src = `${path}-1200.webp`;
+  return {
+    year: 2024,
+    src,
+    srcSet: `${path}-480.webp 480w, ${src} 1200w`,
+    alt,
+    width: 1200,
+    height,
+    caption: 'IVC 2024 · Ibadan',
+  };
+});
 
 export const reasons = [
   'Strengthen your relationship with Allah.',

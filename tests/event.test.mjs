@@ -31,3 +31,8 @@ test('registration destinations accept web URLs and omit unpublished or unsuppor
 test('flyer captions link directly to the studio on the hosted page', () => {
   assert.match(flyerCaption('https://example.org/ivc/'), /https:\/\/example\.org\/ivc\/#create-flyer/);
 });
+
+test('flyer captions prefer the configured public URL and reject invalid overrides', () => {
+  assert.match(flyerCaption('https://preview.example.org/', 'https://ivc.example.org/'), /https:\/\/ivc\.example\.org\/#create-flyer/);
+  assert.match(flyerCaption('https://preview.example.org/', 'javascript:alert(1)'), /https:\/\/preview\.example\.org\/#create-flyer/);
+});

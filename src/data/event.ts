@@ -29,7 +29,6 @@ export const event = {
     { title: 'Adults', detail: 'Adult Participants', price: 12000, url: '' },
   ],
   payment: { verified: true, bank: 'Wema Bank', accountName: 'IPGON National Youth Wing', accountNumber: '0446007366' },
-  flyerShareUrl: '',
   publication: { canonicalUrl: '', socialImage: '', timetable: '', logo: '' },
 };
 
@@ -37,8 +36,8 @@ export const venueAddress = [event.venue, event.locality, event.region, event.co
 export const eventTitle = `${event.shortName} | ${event.theme.join(' ')} | ${event.organiserShort}`;
 export const formatNaira = (amount: number) => `₦${new Intl.NumberFormat('en-NG').format(amount)}`;
 export const seoDescription = `Join the ${event.name}, ${event.dates}, in ${event.locality}, ${event.region}. Experience ${event.durationDays} days of Islamic knowledge, spiritual growth, entrepreneurship, competitions, networking and adventure. Register today and create your personalised IVC flyer.`;
-export function flyerCaption(pageUrl: string) {
-  const url = new URL(httpUrl(event.flyerShareUrl) || httpUrl(event.publication.canonicalUrl) || pageUrl);
+export function flyerCaption(pageUrl: string, shareUrl = '') {
+  const url = new URL(httpUrl(shareUrl) || httpUrl(event.publication.canonicalUrl) || pageUrl);
   url.hash = 'create-flyer';
   return `I'm excited to be part of ${event.shortName}! Join me for ${event.durationDays} days of faith, knowledge, growth and unforgettable experiences, ${event.dates}, at ${event.venue}, ${event.locality}, ${event.region}. See you there, In Sha Allah!
 
