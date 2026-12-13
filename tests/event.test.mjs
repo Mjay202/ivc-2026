@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { countdown, event, httpUrl } from '../src/data/event.ts';
+
+test('countdown opens at midnight in Lagos while UTC is still on 24 December', () => {
+  assert.equal(new Date(event.start).toISOString(), '2026-12-24T23:00:00.000Z');
+  assert.deepEqual(countdown(Date.parse('2026-12-23T21:57:56Z')), {
+    state: 'upcoming',
+    units: [1, 1, 2, 4],
+  });
+  assert.equal(event.arrivalDay, 25);
+  assert.equal(event.durationDays, 7);
+  assert.match(event.dates, /25[–-]31 December 2026/);
+  assert.deepEqual(countdown(Date.parse(event.start) - 1), { state: 'upcoming', units: [0, 0, 0, 1] });
+  assert.deepEqual(countdown(Date.parse(event.start)), { state: 'underway' });
+});
+
+test('event remains underway through the end of 31 December in Lagos', () => {
+  assert.deepEqual(countdown(Date.parse('2026-12-31T22:59:59.999Z')), { state: 'underway' });
+  assert.deepEqual(countdown(Date.parse('2026-12-31T23:00:00.000Z')), { state: 'ended' });
+});
+
+test('registration destinations accept web URLs and omit unpublished or unsupported values', () => {
+  assert.equal(httpUrl(''), undefined);
+  assert.equal(httpUrl('[INSERT_OFFICIAL_REGISTRATION_URL]'), undefined);
+  assert.equal(httpUrl('javascript:alert(1)'), undefined);
+  assert.equal(httpUrl('https://example.org/registration'), 'https://example.org/registration');
+});
